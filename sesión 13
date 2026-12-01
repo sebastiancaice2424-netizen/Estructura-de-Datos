@@ -1,0 +1,145 @@
+
+using System;
+using System.Globalization;
+
+class Program
+{
+    static void Main()
+    {
+        
+        double[,] notas = new double[5, 3];
+
+        double sumaGeneral = 0;
+        double mayorPromedio = 0;
+        int mejorEstudiante = 0;
+
+        int aprobados = 0;
+        int reprobados = 0;
+
+        CultureInfo cultura = CultureInfo.InvariantCulture;
+
+        Console.WriteLine("==================================");
+        Console.WriteLine("   SISTEMA DE CALIFICACIONES");
+        Console.WriteLine("==================================");
+
+        for (int i = 0; i < notas.GetLength(0); i++)
+        {
+            Console.WriteLine("\nEstudiante " + (i + 1));
+
+            for (int j = 0; j < notas.GetLength(1); j++)
+            {
+                double nota;
+
+                while (true)
+                {
+                    Console.Write("Ingrese la nota del corte " + (j + 1) + ": ");
+
+                    string entrada = Console.ReadLine().Replace(',', '.');
+
+                    if (double.TryParse(entrada, NumberStyles.Number,
+                        cultura, out nota) && nota >= 0 && nota <= 5)
+                    {
+                        break;
+                    }
+
+                    Console.WriteLine("Error: ingrese una nota entre 0 y 5.");
+                }
+
+                notas[i, j] = nota;
+            }
+        }
+        Console.WriteLine("\n==================================");
+        Console.WriteLine("     MATRIZ DE CALIFICACIONES");
+        Console.WriteLine("==================================");
+
+        Console.WriteLine("Estudiante\tCorte 1\tCorte 2\tCorte 3");
+
+        for (int i = 0; i < notas.GetLength(0); i++)
+        {
+            Console.Write("Estudiante " + (i + 1) + "\t");
+
+            for (int j = 0; j < notas.GetLength(1); j++)
+            {
+                Console.Write(notas[i, j].ToString("F2") + "\t");
+            }
+
+            Console.WriteLine();
+        }
+        Console.WriteLine("\n==================================");
+        Console.WriteLine("       PROMEDIO POR ESTUDIANTE");
+        Console.WriteLine("==================================");
+
+        for (int i = 0; i < notas.GetLength(0); i++)
+        {
+            double suma = 0;
+
+            for (int j = 0; j < notas.GetLength(1); j++)
+            {
+                suma += notas[i, j];
+            }
+
+            double promedio = suma / notas.GetLength(1);
+
+            Console.WriteLine("Estudiante " + (i + 1) +
+                ": " + promedio.ToString("F2"));
+
+            sumaGeneral += promedio;
+
+            // Identificar el mejor promedio
+            if (i == 0 || promedio > mayorPromedio)
+            {
+                mayorPromedio = promedio;
+                mejorEstudiante = i + 1;
+            }
+
+            // Contabilizar aprobados y reprobados
+            if (promedio >= 3.0)
+            {
+                aprobados++;
+            }
+            else
+            {
+                reprobados++;
+            }
+        }
+
+        double promedioGeneral = sumaGeneral / notas.GetLength(0);
+        Console.WriteLine("\n==================================");
+        Console.WriteLine("       PROMEDIO POR CORTE");
+        Console.WriteLine("==================================");
+
+        for (int j = 0; j < notas.GetLength(1); j++)
+        {
+            double sumaCorte = 0;
+
+            for (int i = 0; i < notas.GetLength(0); i++)
+            {
+                sumaCorte += notas[i, j];
+            }
+
+            double promedioCorte = sumaCorte / notas.GetLength(0);
+
+            Console.WriteLine("Corte " + (j + 1) +
+                ": " + promedioCorte.ToString("F2"));
+        }
+        Console.WriteLine("\n==================================");
+        Console.WriteLine("       RESULTADOS FINALES");
+        Console.WriteLine("==================================");
+
+        Console.WriteLine("Promedio general: " +
+            promedioGeneral.ToString("F2"));
+
+        Console.WriteLine("Mejor estudiante: " + mejorEstudiante);
+
+        Console.WriteLine("Mejor promedio: " +
+            mayorPromedio.ToString("F2"));
+
+        Console.WriteLine("Estudiantes aprobados: " + aprobados);
+
+        Console.WriteLine("Estudiantes reprobados: " + reprobados);
+
+        Console.WriteLine("==================================");
+        Console.WriteLine("       FIN DEL PROGRAMA");
+        Console.WriteLine("==================================");
+    }
+}
